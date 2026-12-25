@@ -1,0 +1,114 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+  }
+
+
+h1 {
+    font-size: 2.5rem;
+    color: #111111;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+h2 {
+    color: #111111;
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+  }
+  h3 { font-size: 1.5rem; color: #222222; margin-top: 3rem; margin-bottom: 1rem; }
+ .handedness-quiz {
+    max-width: 550px;
+    padding: 15px;
+  }
+
+  .activity {
+    margin: 18px 0;
+  }
+
+  .choice {
+    padding: 9px 16px;
+    margin: 4px;
+    border: 1px solid #888;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .choice.selected {
+    background: #d8eaff;
+    border: 2px solid #2878c8;
+  }
+
+  #reveal {
+    padding: 11px 18px;
+    margin-top: 12px;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+
+  #result {
+    margin-top: 18px;
+    font-weight: bold;
+  }
+  .quiz-container {
+    max-width: 500px;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.statement {
+    font-size: 20px;
+    margin: 25px 0;
+}
+
+.choice {
+    padding: 12px 25px;
+    margin: 8px;
+    cursor: pointer;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background: white;
+}
+
+.choice.selected {
+    background: #4338ca;
+    color: white;
+}
+
+#next {
+    padding: 10px 25px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+#result {
+    display: none;
+    margin-top: 25px;
+}
+ul { list-style-position: inside; } li { list-style-type: none; }
+ { font-size: 1.8rem; color: #111111;
+strong { color: #007acc; font-size: 1.15rem; display: block; margin: 1.5rem 0 0.5rem 0; }
+
+body {
+    background-image: linear-gradient(
+        rgba(0, 0, 0, 0.4),
+        rgba(0, 0, 0, 0.4)
+    ), url("background.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+img {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px;
+    width: 150px;
+  }
+  img:hover {
+    box-shadow: 0 0 2px 1px rgba(0,140,186,0.5);
+  }
+  

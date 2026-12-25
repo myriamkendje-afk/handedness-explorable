@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="styleLF
+        const answers = [null, null, null, null];
+      
+        function selectHand(activity, hand, button) {
+          answers[activity] = hand;
+      
+          const buttons = button.parentElement.querySelectorAll('.choice');
+          buttons.forEach(btn => btn.classList.remove('selected'));
+      
+          button.classList.add('selected');
+        }
+      
+        function showResult() {
+          const result = document.getElementById('result');
+      
+          if (answers.includes(null)) {
+            result.textContent = "Complete all four activities first!";
+            return;
+          }
+      
+          const left = answers.filter(hand => hand === 'Left').length;
+          const right = answers.filter(hand => hand === 'Right').length;
+      
+          if (left === 4) {
+            result.innerHTML = "🖐️ You're left-handed! Your left hand felt more natural in all four activities.";
+          } else if (right === 4) {
+            result.innerHTML = "👉 You're right-handed! Your right hand felt more natural in all four activities.";
+          } else if (left > right) {
+            result.innerHTML = "🖐️ You show a preference for your left hand, although you also use your right hand.";
+          } else if (right > left) {
+            result.innerHTML = "👉 You show a preference for your right hand, although you also use your left hand.";
+          } else {
+            result.innerHTML = "🔄 You show a mixed hand preference! Both hands felt natural for different activities.";
+          }
+        }
+      </script>        
+  </head>
+  <body>
+    <h1>  Lefties vs Righties</h1>
+    <h2>  Left-handed people vs Right-handed people</h2>
+    <h2>Two hands. Two preferences. One fascinating world</h2>
+    <h3>Are you team Left or team Right? Let's find out!</h3>
+    <p>
+        <h3>1. What does handedness mean?</h3>
+        <img src="intro.jpg" alt="right and left hand prints">
+
+•	<strong>Left-handed (Lefties)</strong>: People who naturally prefer using their left hand for tasks such as writing or throwing.<br>
+•	<strong>Right-handed (Righties)</strong>: People who naturally prefer using their right hand for these activities.<br>
+•	<strong>Ambidextrous</strong>: People who can use both hands with similar skill.<br>
+.
+<ul> 
+    <li> Lefties</li>
+        <li>Righties</li>
+            <li>Ambidextrous</li>
+            </ul>
+    </p>
+<p>
+
+
+<div class="handedness-quiz">
+    <h3> 2. The Handedness Test</h3><h4> Discover your dominant hand</h4>
+    <p>Try each activity and choose the hand that felt more natural.</p>
+  
+    <div class="activity">
+      <p><strong>1. Pick up a pen.</strong></p>
+      <button class="choice" onclick="selectHand(0, 'Left', this)">Left hand</button>
+      <button class="choice" onclick="selectHand(0, 'Right', this)">Right hand</button>
+    </div>
+  
+    <div class="activity">
+      <p><strong>2. Throw a soft ball.</strong></p>
+      <button class="choice" onclick="selectHand(1, 'Left', this)">Left hand</button>
+      <button class="choice" onclick="selectHand(1, 'Right', this)">Right hand</button>
+    </div>
+  
+    <div class="activity">
+      <p><strong>3. Pretend to brush your teeth.</strong></p>
+      <button class="choice" onclick="selectHand(2, 'Left', this)">Left hand</button>
+      <button class="choice" onclick="selectHand(2, 'Right', this)">Right hand</button>
+    </div>
+  
+    <h3>Can YouSurvive a Left-Handed World?</h3>
+    This could be one of your funniest sections!<br>
+    Imagine a right-handed person trying to use everyday objects designed for left-handed people, and vice versa.<br>
+    Create a challenge:<br>
+    You have entered a world designed for the opposite hand. Can you identify the problem? </p>
+    
+
+
+<p> 
+    <h3>Myth or Fact?</h3>
+    <div class="quiz-container">
+
+        <div id="quiz">
+            <h2>🖐️ Myth or Fact?</h2>
+            <p>Read each statement and decide whether it is a myth or a fact!</p>
+    
+            <p>Question <span id="number">1</span> of 4</p>
+    
+            <div class="statement" id="statement"></div>
+    
+            <button class="choice" onclick="selectAnswer('Myth', this)">
+                MYTH
+            </button>
+    
+            <button class="choice" onclick="selectAnswer('Fact', this)">
+                FACT
+            </button>
+    
+            <br>
+    
+            <button id="next" onclick="nextQuestion()" disabled>
+                Next →
+            </button>
+        </div>
+    
+        <div id="result">
+            <h2>Quiz completed!</h2>
+            <h1 id="score"></h1>
+            <p id="comment"></p>
+        </div>
+    
+    </div>
+    
+    <script>
+    
+    const questions = [
+        {
+            statement: "Lefties are less intelligent.",
+            answer: "Myth"
+        },
+        {
+            statement: "Most people are right-handed.",
+            answer: "Fact"
+        },
+        {
+            statement: "Everyone has exactly the same hand preference.",
+            answer: "Myth"
+        },
+        {
+            statement: "Some people have mixed hand preferences.",
+            answer: "Fact"
+        }
+    ];
+    
+    let current = 0;
+    let selected = "";
+    let score = 0;
+    
+    function showQuestion() {
+        selected = "";
+    
+        document.getElementById("statement").textContent =
+            questions[current].statement;
+    
+        document.getElementById("number").textContent = current + 1;
+    
+        document.getElementById("next").disabled = true;
+    
+        document.querySelectorAll(".choice").forEach(btn => {
+            btn.classList.remove("selected");
+        });
+    }
+    
+    function selectAnswer(answer, button) {
+        selected = answer;
+    
+        document.querySelectorAll(".choice").forEach(btn => {
+            btn.classList.remove("selected");
+        });
+    
+        button.classList.add("selected");
+    
+        document.getElementById("next").disabled = false;
+    }
+    
+    function nextQuestion() {
+        if (!selected) return;
+    
+        if (selected === questions[current].answer) {
+            score++;
+        }
+    
+        current++;
+    
+        if (current < questions.length) {
+            showQuestion();
+        } else {
+            showResult();
+        }
+    }
+    
+    function showResult() {
+        document.getElementById("quiz").style.display = "none";
+        document.getElementById("result").style.display = "block";
+    
+        document.getElementById("score").textContent =
+            score + " / " + questions.length;
+    
+        let comment;
+    
+        if (score === 4) {
+            comment = "Excellent! You're a handedness expert! 🌟";
+        } else if (score >= 2) {
+            comment = "Well done! You know your myths from your facts! 👏";
+        } else {
+            comment = "Keep exploring! There's always something new to discover! 💡";
+        }
+    
+        document.getElementById("comment").textContent = comment;
+    }
+    
+    showQuestion();
+    
+    </script>
+    
+
+<p>  
+    <h3>Why Are Most People Right-handed?</h3>
+    Most people are right-handed because of a combination of brain development and genetics.
+    <br> The left side of the brain controls the right side of the body and is more dominant for certain tasks in many people,
+    <br> making the right hand their natural preference.<br>
+Scientists believe this preference developed over thousands of years, although the exact reason is still being studied!
+</p>
+  </body>
+</html>
