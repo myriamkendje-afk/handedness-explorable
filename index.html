@@ -2,7 +2,13 @@
 <html>
   <head>
     <link rel="stylesheet" href="styleLF.css">
-      
+<style>
+  body {
+    background-image:  url("background.jpg");
+    background-size: cover;
+    background-position: center;
+    height:100vh;
+}</style>
   </head>
   <body>
     <h1>  Lefties vs Righties</h1>
@@ -46,6 +52,12 @@
       <p><strong>3. Pretend to brush your teeth.</strong></p>
       <button class="choice" onclick="selectHand(2, 'Left', this)">Left hand</button>
       <button class="choice" onclick="selectHand(2, 'Right', this)">Right hand</button>
+    </div>
+  
+  <div class="activity">
+      <p><strong>4. Hold a spoon.</strong></p>
+      <button class="choice" onclick="selectHand(3, 'Left', this)">Left hand</button>
+      <button class="choice" onclick="selectHand(3, 'Right', this)">Right hand</button>
     </div>
   
     <h3>Can YouSurvive a Left-Handed World?</h3>
