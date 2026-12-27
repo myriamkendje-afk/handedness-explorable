@@ -2,41 +2,7 @@
 <html>
   <head>
     <link rel="stylesheet" href="styleLF
-        const answers = [null, null, null, null];
       
-        function selectHand(activity, hand, button) {
-          answers[activity] = hand;
-      
-          const buttons = button.parentElement.querySelectorAll('.choice');
-          buttons.forEach(btn => btn.classList.remove('selected'));
-      
-          button.classList.add('selected');
-        }
-      
-        function showResult() {
-          const result = document.getElementById('result');
-      
-          if (answers.includes(null)) {
-            result.textContent = "Complete all four activities first!";
-            return;
-          }
-      
-          const left = answers.filter(hand => hand === 'Left').length;
-          const right = answers.filter(hand => hand === 'Right').length;
-      
-          if (left === 4) {
-            result.innerHTML = "🖐️ You're left-handed! Your left hand felt more natural in all four activities.";
-          } else if (right === 4) {
-            result.innerHTML = "👉 You're right-handed! Your right hand felt more natural in all four activities.";
-          } else if (left > right) {
-            result.innerHTML = "🖐️ You show a preference for your left hand, although you also use your right hand.";
-          } else if (right > left) {
-            result.innerHTML = "👉 You show a preference for your right hand, although you also use your left hand.";
-          } else {
-            result.innerHTML = "🔄 You show a mixed hand preference! Both hands felt natural for different activities.";
-          }
-        }
-      </script>        
   </head>
   <body>
     <h1>  Lefties vs Righties</h1>
@@ -216,8 +182,6 @@
     showQuestion();
     
     </script>
-    
-
 <p>  
     <h3>Why Are Most People Right-handed?</h3>
     Most people are right-handed because of a combination of brain development and genetics.
@@ -225,5 +189,39 @@
     <br> making the right hand their natural preference.<br>
 Scientists believe this preference developed over thousands of years, although the exact reason is still being studied!
 </p>
-  </body>
+ <script>
+      const answers = [null, null, null, null];
+        function selectHand(activity, hand, button) {
+          answers[activity] = hand;
+      
+          const buttons = button.parentElement.querySelectorAll('.choice');
+          buttons.forEach(btn => btn.classList.remove('selected'));
+      
+          button.classList.add('selected');
+        }
+      
+        function showResult() {
+          const result = document.getElementById('result');
+      
+          if (answers.includes(null)) {
+            result.textContent = "Complete all four activities first!";
+            return;
+          }
+      
+          const left = answers.filter(hand => hand === 'Left').length;
+          const right = answers.filter(hand => hand === 'Right').length;
+      
+          if (left === 4) {
+            result.innerHTML = "🖐️ You're left-handed! Your left hand felt more natural in all four activities.";
+          } else if (right === 4) {
+            result.innerHTML = "👉 You're right-handed! Your right hand felt more natural in all four activities.";
+          } else if (left > right) {
+            result.innerHTML = "🖐️ You show a preference for your left hand, although you also use your right hand.";
+          } else if (right > left) {
+            result.innerHTML = "👉 You show a preference for your right hand, although you also use your left hand.";
+          } else {
+            result.innerHTML = "🔄 You show a mixed hand preference! Both hands felt natural for different activities.";
+          }
+        }
+      </script>          </body>
 </html>
